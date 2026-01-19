@@ -2,6 +2,9 @@ package csd230.lab1.pojos;
 
 import java.util.Objects;
 
+/**
+ * DTO for {@link csd230.lab1.entities.BookEntity1}
+ */
 public class Book extends Publication {
     private String author = "";
 

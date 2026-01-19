@@ -2,6 +2,9 @@ package csd230.lab1.pojos;
 
 import java.util.Objects;
 
+/**
+ * DTO for {@link csd230.lab1.entities.PublicationEntity}
+ */
 public abstract class Publication extends Product {
     private String title = "";
     private double price = 0.0;

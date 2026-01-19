@@ -10,9 +10,15 @@ classDiagram
     Product <-- CashTill
 
     class Product{
+        <<abstract>>
         -String productId
+        +getProductID() String
+        +setProductID(String)
     }
-
+    class Cart{
+        -Long id
+        +addProduct(Product)
+    }
     class Serializable{
         <<interface>>
     }
@@ -21,19 +27,7 @@ classDiagram
         +price
         +sellItem()
     }
-    class Editable{
-        <<abstract>>
-        -Scanner input
-        +String getInput(String)
-        +int getInput(int)
-        +double getInput(double)
-        +boolean getInput(boolean)
-        +Date getInput(Date)
-        +Enum getInput(Enum)
-        +edit()*
-        +initialize()*
-
-    }
+    c
     class Publication{
         <<Abstract>>
         -String title
