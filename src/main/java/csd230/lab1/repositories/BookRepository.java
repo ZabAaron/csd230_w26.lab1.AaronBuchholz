@@ -20,9 +20,9 @@ public interface BookRepository extends JpaRepository<BookEntity, Long> {
 
   List<Book> findByAuthor(String author);
 
-  List<Book> findTitleLike(String keyword);
+  List<Book> findByTitleLike(String keyword);
 
   @Query("SELECT b FROM BookEntity b WHERE b.author LIKE %:authorName% AND b.copies > :minCopies")
-  List<BookEntity> findAvailableByAuthor(@Param("authorName") String authorName, @Param("minCopies") int minCopies);
+  List<BookEntity> findByAvailableByAuthor(@Param("authorName") String authorName, @Param("minCopies") int minCopies);
 
 }

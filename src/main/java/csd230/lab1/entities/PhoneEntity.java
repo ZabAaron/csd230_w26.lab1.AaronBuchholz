@@ -8,11 +8,9 @@ import jakarta.persistence.Entity;
 public class PhoneEntity extends ElectronicsEntity{
 
 
-    @Column(name = "screen_size", nullable = false)
+    @Column(name = "screen_size")
     private double screenSize;
 
-    @Column(name = "brand")
-    private String brand;
 
 
 
@@ -24,13 +22,9 @@ public class PhoneEntity extends ElectronicsEntity{
         this.screenSize = screenSize;
     }
 
-    public String getBrand() {
-        return brand;
+    @Override
+    public String toString() {
+        return "PhoneEntity{id=" + getId() + ", brand='" + getBrand() + "', screenSize=" + screenSize + "}";
     }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
 
 }

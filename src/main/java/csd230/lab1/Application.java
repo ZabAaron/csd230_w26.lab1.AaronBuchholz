@@ -1,9 +1,7 @@
 package csd230.lab1;
 import com.github.javafaker.Commerce;
 import com.github.javafaker.Faker;
-import csd230.lab1.entities.BookEntity;
-import csd230.lab1.entities.CartEntity;
-import csd230.lab1.entities.ProductEntity;
+import csd230.lab1.entities.*;
 import csd230.lab1.pojos.Cart;
 import csd230.lab1.pojos.Magazine;
 import csd230.lab1.pojos.Product;
@@ -70,6 +68,27 @@ public class Application  implements CommandLineRunner {
 		cart.addProduct(magazine);
 //        magazine.setCart(cart);
 		cartRepository.save(cart);
+
+
+
+
+
+
+
+
+        System.out.println("======ADDING ELECTRONICS NICHE======");
+
+        LaptopEntity laptop = new LaptopEntity();
+        laptop.setBrand("Dell");
+        laptop.setChipSet("Intel I7");
+        cart.addProduct(laptop);
+        cartRepository.save(cart);
+
+        PhoneEntity phone = new PhoneEntity();
+        phone.setBrand("Samsung");
+        phone.setScreenSize(5.5);
+        cart.addProduct(phone);
+        cartRepository.save(cart);
 
 
 //        productRepository.save(book);
