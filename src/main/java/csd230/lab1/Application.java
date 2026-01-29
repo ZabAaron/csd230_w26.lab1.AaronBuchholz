@@ -61,11 +61,11 @@ public class Application  implements CommandLineRunner {
 
 		// create a book
 		// add book to the cart
-		cart.addProduct(book);
+
 //        book.setCart(cart); // dont have to set cart because cart.addProduct() does it for you
 		cartRepository.save(cart);
 
-		cart.addProduct(magazine);
+
 //        magazine.setCart(cart);
 		cartRepository.save(cart);
 
@@ -81,13 +81,13 @@ public class Application  implements CommandLineRunner {
         LaptopEntity laptop = new LaptopEntity();
         laptop.setBrand("Dell");
         laptop.setChipSet("Intel I7");
-        cart.addProduct(laptop);
+
         cartRepository.save(cart);
 
         PhoneEntity phone = new PhoneEntity();
         phone.setBrand("Samsung");
         phone.setScreenSize(5.5);
-        cart.addProduct(phone);
+
         cartRepository.save(cart);
 
 

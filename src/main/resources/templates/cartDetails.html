@@ -7,12 +7,12 @@
 <h1>Your Shopping Cart</h1>
 
 
-<div th:if="${cart.products.empty}">
+<div th:if="${cart.products.isEmpty()}">
     <p>Your cart is empty.</p>
 </div>
 
 
-<table border="1" th:unless="${cart.products.empty}">
+<table border="1" th:unless="${cart.products.isEmpty()}">
     <thead>
     <tr>
         <th>Item Name / Description</th>
@@ -48,6 +48,19 @@
     </tbody>
 </table>
 
+
+<div th:unless="${cart.products.isEmpty()}">
+    <hr>
+    <h3>Total Items : <span th:text="${cart.products.size()}"></span></h3>
+    <h3>Total Price: $<span th:text="${#numbers.formatDecimal(total, 1, 2)}"></span></h3>
+
+
+</span></h3>
+    <form th:action="@{/cart/checkout}" method="post">
+        <button type="submit">Checkout</button>
+    </form>
+
+</div>
 
 <br/>
 <p>

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
 @Controller
@@ -42,6 +43,11 @@ public class CartController {
                     newCart.setId(defaultCartId);
                     return cartRepository.save(newCart); // Save it so it exists
                 });
+
+
+
+        double total = cart.getProducts().stream().mapToDouble(ProductEntity::getPrice).sum();
+        model.addAttribute("total", total);
         model.addAttribute("cart", cart);
         return "cartDetails";
     }
@@ -69,6 +75,16 @@ public class CartController {
             cartRepository.save(cart);
         }
         return "redirect:/cart";
+    }
+
+    @GetMapping("/order/confirmation")
+    public String orderConfirmation(Model model) {
+        List<OrderEntity> orders = orderRepository.findAll();
+        if(!orders.isEmpty()) {
+            OrderEntity latestOrder = orders.get(orders.size()-1);
+            model.addAttribute("order", latestOrder);
+        }
+        return "orderDetails";
     }
 
     @PostMapping("/checkout")
@@ -108,6 +124,6 @@ public class CartController {
 
         cart.getProducts().clear();
         cartRepository.save(cart);
-        return "redirect:/order/confirmation";
+        return "redirect:/cart/order/confirmation";
     }
 }
