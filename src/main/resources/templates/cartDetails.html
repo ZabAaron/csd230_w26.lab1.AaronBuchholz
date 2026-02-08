@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<!-- Add the Spring Security Extras namespace -->
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <title>Shopping Cart</title>
 </head>
 <body>
-<h1>Your Shopping Cart</h1>
 
+<div style="float:right">
+    Logged in as: <span sec:authentication="name">User</span>
+
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <input type="submit" value="Sign Out"/>
+    </form>
+</div>
+
+<h1>Your Shopping Cart</h1>
 
 <div th:if="${cart.products.isEmpty()}">
     <p>Your cart is empty.</p>
 </div>
-
 
 <table border="1" th:unless="${cart.products.isEmpty()}">
     <thead>
@@ -29,16 +38,13 @@
             <span th:if="${product instanceof T(csd230.lab1.entities.PublicationEntity)}"
                   th:text="${product.title}"></span>
 
-
             <!-- 2. Handle Tickets (they have 'description') -->
             <span th:if="${product instanceof T(csd230.lab1.entities.TicketEntity)}"
                   th:text="${product.description}"></span>
         </td>
 
-
         <!-- Use the new helper method we added to ProductEntity -->
         <td th:text="${product.productType}"></td>
-
 
         <td th:text="${product.price}"></td>
         <td>
@@ -48,18 +54,14 @@
     </tbody>
 </table>
 
-
 <div th:unless="${cart.products.isEmpty()}">
     <hr>
     <h3>Total Items : <span th:text="${cart.products.size()}"></span></h3>
     <h3>Total Price: $<span th:text="${#numbers.formatDecimal(total, 1, 2)}"></span></h3>
 
-
-</span></h3>
     <form th:action="@{/cart/checkout}" method="post">
         <button type="submit">Checkout</button>
     </form>
-
 </div>
 
 <br/>

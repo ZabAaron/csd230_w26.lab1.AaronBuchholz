@@ -1,11 +1,9 @@
 package csd230.lab1.Controllers;
-import csd230.lab1.entities.BookEntity;
-import csd230.lab1.entities.CartEntity;
-import csd230.lab1.entities.OrderEntity;
-import csd230.lab1.entities.ProductEntity;
+import csd230.lab1.entities.*;
 import csd230.lab1.repositories.BookRepository;
 import csd230.lab1.repositories.CartRepository;
 import csd230.lab1.repositories.OrderEntityRepository;
+import csd230.lab1.repositories.UserEntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -30,21 +29,37 @@ public class CartController {
     @Autowired
     private OrderEntityRepository orderRepository;
 
+    @Autowired
+    private UserEntityRepository userRepository;
+
+
+    private CartEntity getCartForUser(Principal principal) {
+
+        String username = principal.getName();
+
+        UserEntity user = userRepository.findByUsername(username);
+
+        if(user == null) {
+            throw new RuntimeException("User not found");
+
+        }
+
+        CartEntity cart = cartRepository.findByUser(user);
+        if(cart == null) {
+            cart = new CartEntity();
+            cart.setUser(user);
+            user.setCart(cart);
+            cartRepository.save(cart);
+            userRepository.save(user);
+        }
+        return cart;
+    }
+
     // 1. View the contents of the cart
     @GetMapping
-    public String viewCart(Model model) {
+    public String viewCart(Model model, Principal principal) {
         // HARDCODED ID: In a real app, this comes from the Session or SecurityContext
-        Long defaultCartId = 1L;
-
-        // Find cart with ID 1, or create a temporary empty one if not found
-        CartEntity cart = cartRepository.findById(defaultCartId)
-                .orElseGet(() -> {
-                    CartEntity newCart = new CartEntity();
-                    newCart.setId(defaultCartId);
-                    return cartRepository.save(newCart); // Save it so it exists
-                });
-
-
+        CartEntity cart = getCartForUser(principal);
 
         double total = cart.getProducts().stream().mapToDouble(ProductEntity::getPrice).sum();
         model.addAttribute("total", total);
@@ -53,10 +68,11 @@ public class CartController {
     }
     // 2. Add a specific book to the cart
     @GetMapping("/add/{bookId}")
-    public String addToCart(@PathVariable Long bookId) {
-        Long defaultCartId = 1L;
-        CartEntity cart = cartRepository.findById(defaultCartId).orElse(null);
+    public String addToCart(@PathVariable Long bookId, Principal principal) {
+
+        CartEntity cart = getCartForUser(principal);
         BookEntity book = bookRepository.findById(bookId).orElse(null);
+
         if (cart != null && book != null) {
             cart.addProduct(book); // Uses the helper method in CartEntity
             cartRepository.save(cart); // Updates the Join Table
@@ -66,9 +82,9 @@ public class CartController {
 
     // 3. Remove item from cart
     @GetMapping("/remove/{bookId}")
-    public String removeFromCart(@PathVariable Long bookId) {
-        Long defaultCartId = 1L;
-        CartEntity cart = cartRepository.findById(defaultCartId).orElse(null);
+    public String removeFromCart(@PathVariable Long bookId, Principal principal) {
+
+        CartEntity cart = getCartForUser(principal);
         BookEntity book = bookRepository.findById(bookId).orElse(null);
         if(cart != null && book != null) {
             cart.getProducts().remove(book);
@@ -88,10 +104,10 @@ public class CartController {
     }
 
     @PostMapping("/checkout")
-    public String checkout() {
-        Long defaultCartId = 1L;
+    public String checkout(Principal principal) {
 
-        CartEntity cart = cartRepository.findById(defaultCartId).orElse(null);
+
+        CartEntity cart = getCartForUser(principal);
 
         if (cart == null || cart.getProducts().isEmpty()) {
             return "redirect:/cart";
