@@ -1,40 +1,28 @@
 package csd230.lab1.pojos;
 
-/**
- * DTO for {@link csd230.lab1.entities.PhoneEntity}
- */
-public class Phone extends Electronics{
-    private double screenSize;
+public class Phone extends Electronics {
+    private Double screenSize;  // Use Double wrapper, not double primitive
 
-    public Phone(){
-
+    public Phone() {
+        super();
     }
 
-    public Phone(double screenSize, String brand){
-        super(brand);
+    public Phone(String brand, Double price, Double screenSize) {
+        super(brand, price);
         this.screenSize = screenSize;
     }
 
-    public double getScreenSize(){
+    public Double getScreenSize() {
         return screenSize;
-
     }
-    public void setScreenSize(double screenSize){
+
+    public void setScreenSize(Double screenSize) {
         this.screenSize = screenSize;
-    }
-
-    @Override
-    public void edit() {
-
     }
 
     @Override
     public void sellItem() {
-
-    }
-
-    @Override
-    public double getPrice() {
-        return 0;
+        System.out.println("Selling phone: " + getBrand() +
+                " with " + screenSize + "\" screen for $" + getPrice());
     }
 }

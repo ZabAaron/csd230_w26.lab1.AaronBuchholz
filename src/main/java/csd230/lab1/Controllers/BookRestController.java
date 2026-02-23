@@ -47,10 +47,11 @@ public class BookRestController {
                 });
     }
 
-    @Operation(summary = "Delete a book")
     @DeleteMapping("/{id}")
     public void deleteBook(@PathVariable Long id) {
-        bookRepository.deleteById(id);
+        BookEntity book = bookRepository.findById(id)
+                .orElseThrow(() -> new BookNotFoundException(id));
+        bookRepository.delete(book);
     }
 }
 

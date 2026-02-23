@@ -1,41 +1,29 @@
 package csd230.lab1.pojos;
 
-/**
- * DTO for {@link csd230.lab1.entities.LaptopEntity}
- */
-public class Laptop extends Electronics{
-
+public class Laptop extends Electronics {
     private String chipSet;
 
-    public Laptop(){
+    public Laptop() {
+        super();
+    }
 
-    };
-
-    public Laptop(String brand, String chipSet){
-        super(brand);
+    public Laptop(String brand, Double price, String chipSet) {
+        super(brand, price);
         this.chipSet = chipSet;
     }
 
     public String getChipSet() {
         return chipSet;
     }
+
     public void setChipSet(String chipSet) {
         this.chipSet = chipSet;
     }
 
-
-    @Override
-    public void edit() {
-
-    }
-
     @Override
     public void sellItem() {
-
+        System.out.println("Selling laptop: " + getBrand() + " with " + chipSet + " for $" + getPrice());
     }
 
-    @Override
-    public double getPrice() {
-        return 0;
-    }
+    // No need to override getPrice() - it's inherited from Electronics
 }

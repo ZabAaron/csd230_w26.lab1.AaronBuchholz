@@ -211,7 +211,7 @@ private TicketRepository ticketRepository;
     Long cartId = savedCart.getId();
     assertNotNull(cartId);
 
-    BookEntity book = new BookEntity("Test Book", 19.99, 10, "Author", "1111111111");
+    BookEntity book = new BookEntity();
     bookRepository.save(book);
 
     Optional<CartEntity> foundCart = cartRepository.findById(cartId);

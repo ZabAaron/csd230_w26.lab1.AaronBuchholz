@@ -2,29 +2,36 @@ package csd230.lab1.entities;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.Objects;
 
 @Entity @DiscriminatorValue("MAGAZINE")
 public class MagazineEntity extends PublicationEntity {
-    private int orderQty;
+    private Integer orderQty;  // Changed from int to Integer
     private LocalDateTime currentIssue;
+
     public MagazineEntity() {}
-    public MagazineEntity(String t, double p, int c, int o, LocalDateTime d) { super(t, p, c); this.orderQty = o; this.currentIssue = d; }
-    public int getOrderQty() { return orderQty; }
-    public void setOrderQty(int o) { this.orderQty = o; }
+
+    public MagazineEntity(String t, Double p, Integer c, Integer o, LocalDateTime d) {
+        super(t, p, c);
+        this.orderQty = o;
+        this.currentIssue = d;
+    }
+
+    public Integer getOrderQty() { return orderQty; }
+    public void setOrderQty(Integer o) { this.orderQty = o; }
+
     public void setCurrentIssue(LocalDateTime d) { this.currentIssue = d; }
     public LocalDateTime getCurrentIssue() { return currentIssue; }
-    @Override public String toString() { return "Mag{issue=" + currentIssue + ", " + super.toString() + "}"; }
+
+    @Override
+    public String toString() {
+        return "Mag{issue=" + currentIssue + ", " + super.toString() + "}";
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), orderQty, currentIssue);
-
     }
 
     @Override
@@ -33,8 +40,7 @@ public class MagazineEntity extends PublicationEntity {
         if(!(o instanceof MagazineEntity)) return false;
         if (!super.equals(o)) return false;
         MagazineEntity that = (MagazineEntity) o;
-        return orderQty == that.orderQty && Objects.equals(currentIssue, that.currentIssue);
+        return Objects.equals(orderQty, that.orderQty) &&
+                Objects.equals(currentIssue, that.currentIssue);
     }
-
-
 }
